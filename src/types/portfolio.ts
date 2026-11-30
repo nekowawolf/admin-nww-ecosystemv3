@@ -59,6 +59,7 @@ export interface Project {
   description: string;
   image_url: string;
   link: string;
+  category?: string;
   github_url?: string;
   screenshots?: string[];
   ss_desc?: string;

@@ -203,6 +203,7 @@ export default function PortfolioDashboard() {
               { key: 'image_url', label: 'Image URL', type: 'url' },
               { key: 'link', label: 'Link', type: 'url' },
               { key: 'github_url', label: 'GitHub URL', type: 'url' },
+              { key: 'category', label: 'Category', type: 'text' },
               { key: 'video_url', label: 'Video URL', type: 'url' },
               { key: 'screenshots', label: 'Screenshots', type: 'screenshots', options: { showDescription: false } },
               { key: 'ss_desc', label: 'Screenshots Description', type: 'textarea' },
