@@ -181,6 +181,7 @@ export default function NotesManager() {
               onChange={setSearch}
               suggestionData={notes}
               suggestionKey="title"
+              suggestionLayout="responsive"
               wrapperClassName="w-full sm:max-w-xs md:max-w-sm"
             />
             <div className="flex items-center gap-3 shrink-0">

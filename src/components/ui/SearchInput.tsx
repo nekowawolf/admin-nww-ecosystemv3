@@ -15,6 +15,7 @@ interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, '
   suggestionData?: any[];
   suggestionKey?: string;
   onSuggestionClick?: () => void;
+  suggestionLayout?: 'overlay' | 'responsive';
 }
 
 export function SearchInput({ 
@@ -30,6 +31,7 @@ export function SearchInput({
   suggestionData,
   suggestionKey,
   onSuggestionClick,
+  suggestionLayout = 'overlay',
   ...props 
 }: SearchInputProps) {
   
@@ -86,38 +88,47 @@ export function SearchInput({
 
   return (
     <div className={cn("relative w-full max-w-sm", wrapperClassName)}>
-      <GoSearch className={cn("absolute left-3 top-1/2 -translate-y-1/2 text-primary w-4 h-4 pointer-events-none", searchIconClassName)} />
-      <input
-        type="text"
-        placeholder={placeholder}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={cn(
-          "w-full pl-9 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-divider)] bg-[var(--fill-color)] text-primary placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600",
-          className
-        )}
-        {...props}
-      />
-      {value && (
-        <button
-          onClick={handleClear}
-          type="button"
+      <div className="relative">
+        <GoSearch className={cn("absolute left-3 top-1/2 -translate-y-1/2 text-primary w-4 h-4 pointer-events-none", searchIconClassName)} />
+        <input
+          type="text"
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           className={cn(
-            "absolute right-3 top-1/2 -translate-y-1/2 opacity-70 hover:opacity-100 transition-opacity text-secondary cursor-pointer",
-            clearButtonClassName
+            "w-full pl-9 pr-10 py-2.5 text-sm rounded-lg border border-[var(--border-divider)] bg-[var(--fill-color)] text-primary placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600",
+            className
           )}
-          aria-label="Clear search"
-        >
-          <CgClose className={cn("w-5 h-5", iconClassName)} />
-        </button>
-      )}
-      <div className="absolute left-0 top-full pt-1 pl-3 w-full text-left z-10 pointer-events-none">
+          {...props}
+        />
+        {value && (
+          <button
+            onClick={handleClear}
+            type="button"
+            className={cn(
+              "absolute right-3 top-1/2 -translate-y-1/2 opacity-70 hover:opacity-100 transition-opacity text-secondary cursor-pointer",
+              clearButtonClassName
+            )}
+            aria-label="Clear search"
+          >
+            <CgClose className={cn("w-5 h-5", iconClassName)} />
+          </button>
+        )}
+      </div>
+      <div className={cn(
+        "absolute left-0 top-full pt-1 pl-3 w-full text-left z-10 pointer-events-none",
+        suggestionLayout === 'responsive' && "static sm:absolute",
+        suggestionLayout === 'responsive' && !suggestion && "hidden sm:block"
+      )}>
         <div className={`text-xs text-secondary transition-opacity duration-300 pointer-events-auto ${suggestion ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
             Did you mean:{' '}
             <button 
                 onClick={handleSuggestionClick} 
                 type="button"
-                className="font-semibold text-blue-500 hover:underline cursor-pointer"
+                className={cn(
+                  "font-semibold text-blue-500 hover:underline cursor-pointer",
+                  suggestionLayout === 'responsive' && "max-w-full text-left [overflow-wrap:anywhere]"
+                )}
             >
                 {suggestion}
             </button>
